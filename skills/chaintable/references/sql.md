@@ -6,6 +6,8 @@ Queries run on Trino. Use Trino SQL syntax and functions.
 
 - Use the full table id in `FROM`: `space.table` or `space.table.chain`, for example `token.token_transfer.eth`.
   The short name shown in a table list (`token_transfer.eth`) does not work.
+- Only a single read-only query (`SELECT`, `WITH`, `VALUES` or `TABLE`; no `WITH SESSION`) is accepted, and every table
+  must live in a space the caller can read (public spaces without login; exit 4 otherwise).
 - Block state and time tables have two views. The plain id is the latest state or value.
   Append `._archive` for history, for example `demo.pool_reserves.eth._archive`.
 - Check columns before writing SQL: `chaintable table get --id <table-id>`.

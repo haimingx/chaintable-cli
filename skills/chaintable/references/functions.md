@@ -42,7 +42,7 @@ chaintable function invoke --id <space>.usdc_amount --arguments '["1500000"]'
 - Try the code with `function run` first: it runs inline, returns `status` (`succeeded`, `failed`, `timeout`),
   `return_value` and output, and is never delayed.
 - A Python error returns `status: failed` (or `"success": false` from invoke, exit 1) with the message; fix the code.
-- For about 2 minutes after a function is created or updated, `function invoke` may exit 8 with code 50203 while it
+- For about 2 minutes after a function is created or updated, `function invoke` may exit 8 with code 50202 while it
   propagates: run the same invoke again every 30 seconds, up to 5 times; never recreate the function.
 - A 502 that `function run` reproduces with the same code points at the code, not an outage: rewrite the failing part
   with simpler constructs and run again.

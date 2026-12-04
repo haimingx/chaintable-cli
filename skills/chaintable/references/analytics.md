@@ -18,11 +18,14 @@ use `table row query` instead.
 
 ## Queries and jobs
 
-- `query create` saves the SQL and creates a default table visualization; it prints the id. Languages: `sql`, the
+- `query create` saves the SQL and creates a default table visualization; it prints the id. Omit `--id` to generate a
+  UUIDv7, or choose one using letters, digits, hyphens and underscores (up to 64 characters). Languages: `sql`, the
   only one that runs, and `python`, which is accepted when saving but cannot run.
 - `query run --code @query.sql --wait` runs SQL without saving anything; `query run --id <id> --wait` runs a saved
-  query's own SQL, and `--id` with `--code` runs other SQL under it. Each submits a job and prints the rows. Job status: `pending`, `running`,
-  then `succeeded`, `failed` or `canceled` (`canceling` in between).
+  query's own SQL, and `--id` with `--code` runs other SQL under it. Only a single read-only query (`SELECT`, `WITH`,
+  `VALUES` or `TABLE`; no `WITH SESSION`) is accepted, and every table read must be in a space the caller can read
+  (exit 4 / `40640` otherwise). Each submits a job and prints the rows. Job status: `pending`, `running`, then
+  `succeeded`, `failed` or `canceled` (`canceling` in between).
 - At `--timeout` (exit 9) the job continues: `query job get --id <job-id>`, then `query result --id <query_result_id>`.
   `query job latest --id <query-id> --code @query.sql` finds the newest job for that SQL; `query job cancel` stops one.
 - Parameters are declared on the query (`--parameters`, items `{"name","type"}` with a column type such as `INT`,

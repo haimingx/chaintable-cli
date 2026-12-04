@@ -34,8 +34,8 @@ derive it from events or keep it in a `block_state` table.
 ## Subtables, coverage and history
 
 - Block and time tables keep system subtables: `<id>._archive` holds historical versions, `<id>._height` the
-  processed block ranges, `<id>._write` batch-write jobs, and others for internal bookkeeping. `latest` and `event` are roles of the main table, not
-  suffixes. Read subtables; never write to them.
+  processed block ranges, `<id>._bundle` per-bundle summaries, and others for internal bookkeeping. `latest` and `event`
+  are roles of the main table, not suffixes. Read subtables; never write to them.
 - A `block_state` read at a block returns the latest version at or before it, so unchanged blocks are not stored.
 - Start height is the first block a block table covers; set it after `table init` and before the first write
   (`table start-height editable`, then `table start-height update`). It cannot change once blocks are processed.
@@ -92,6 +92,26 @@ the old name must wait for a second update.
 
 `table truncate` deletes every row and keeps the definition; `table delete` removes the table with its data, and the id
 can be used again. Both need the space admin role and `--yes`, and cannot be undone: confirm with the user first.
+
+## Batch write tasks
+
+Asynchronous batch writes (submitted through BlockDB `batch_write` or pipelines) are tracked per logical table; derived
+subtable ids are rejected. Task statuses are active (`prepared`, `submitted`, `running`) and terminal (`succeed`,
+`failed`, `cancelled`). Time filters `--since-ms` and `--until-ms` are Unix milliseconds (`0` for `--until-ms` means now).
+
+```sh
+chaintable table write has-task --table-id <table-id>
+chaintable table write stats --table-id <table-id> --since-ms <ms> --bucket-ms 3600000
+chaintable table write client list --table-id <table-id>
+chaintable table write task list --table-id <table-id> --statuses prepared,submitted,running --limit 20
+chaintable table write task cancel --table-id <table-id> --job-id <job-id>
+chaintable table write task cancellable-count --table-id <table-id> --client-id <client-id>
+chaintable table write task cancel-all --table-id <table-id> --client-id <client-id> --yes
+```
+
+`table write task cancel` accepts active tasks and succeeds without change if already finished. Before running
+`table write task cancel-all` (capped at 10000 matching tasks), check `table write task cancellable-count` and confirm
+with the user.
 
 Docs: https://docs.chaintable.com/guides/tables/model.md, https://docs.chaintable.com/guides/tables/create-and-manage.md,
 https://docs.chaintable.com/guides/tables/advanced.md, https://docs.chaintable.com/reference/data-types.md,

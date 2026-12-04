@@ -8,6 +8,14 @@ flags `query run --wait`, `notebook run --follow` and `table row export` are des
 
 - `chaintable chain list`: List supported chains
 
+## collection
+
+- `chaintable collection create`: Create an OpenSearch collection. `--description` `--name`* `--space`*
+- `chaintable collection delete`: Delete a collection and its documents. `--id`*
+- `chaintable collection list`: List collections in a space. `--direction` `--keyword` `--limit` `--order-by` (created_at|name|rows) `--space`* `--start`
+- `chaintable collection preview`: Preview sample documents in a collection. `--id`*
+- `chaintable collection schema`: Get a collection's field mapping. `--id`*
+
 ## dashboard
 
 - `chaintable dashboard create`: Create a dashboard. `--id` (generated if omitted) `--name`* `--options` `--space`*
@@ -89,7 +97,7 @@ flags `query run --wait`, `notebook run --follow` and `table row export` are des
 - `chaintable space check-id`: Check whether a space id is available. `--id`*
 - `chaintable space content entity batch-get`: Read resources of several types in one call. `--entities`*
 - `chaintable space content parse`: Resolve a table or function id to resources. `--content-id`* `--content-type`* (query|dashboard|notebook|table|field|function|contract|chain|schedule)
-- `chaintable space create`: Create a space. `--account-id`* `--description` `--id` (generated if omitted) `--visibility` (public|private)
+- `chaintable space create`: Create a space. `--account-id`* `--description` `--id`*
 - `chaintable space delete`: Delete a space. `--id`*
 - `chaintable space discover core`: List the featured public spaces
 - `chaintable space discover search`: Search public spaces. `--exclude-core` `--keyword` `--limit` `--start`
@@ -98,7 +106,7 @@ flags `query run --wait`, `notebook run --follow` and `table row export` are des
 - `chaintable space notebook search`: Search notebooks by name. `--direction` `--id` `--keyword` `--limit` `--order-by` (created_at|updated_at) `--schedule-space` `--start`
 - `chaintable space stats`: Count the resources in a space. `--id`*
 - `chaintable space table search`: Search tables by name. `--direction` `--id` `--keyword` `--limit` `--order-by` (created_at|updated_at) `--start`
-- `chaintable space update`: Change a space's description or visibility. `--description` `--id`* `--visibility` (public|private)
+- `chaintable space update`: Change a space's description or visibility. `--description` `--id`* `--visibility` (public)
 
 ## table
 
@@ -128,3 +136,10 @@ flags `query run --wait`, `notebook run --follow` and `table row export` are des
 - `chaintable table templates`: Get the table templates for a table type. `--table-type` (normal|block_event|block_state|time)
 - `chaintable table truncate`: Delete every row of a table and keep its definition. `--id`*
 - `chaintable table view update`: Replace a table's view. `--id`* `--view`*
+- `chaintable table write client list`: List batch write clients for a table. `--client-id` `--limit` `--start` `--table-id`*
+- `chaintable table write has-task`: Check whether a table has batch write tasks. `--since-ms` `--table-id`* `--until-ms`
+- `chaintable table write stats`: Show batch write task statistics over a time window. `--bucket-ms` `--client-id` `--since-ms` `--table-id`* `--until-ms`
+- `chaintable table write task cancel`: Cancel one batch write task. `--job-id`* `--table-id`*
+- `chaintable table write task cancel-all`: Cancel matching batch write tasks. `--client-id` `--since-ms` `--statuses` `--table-id`* `--until-ms`
+- `chaintable table write task cancellable-count`: Count matching batch write tasks that can be canceled. `--client-id` `--since-ms` `--statuses` `--table-id`* `--until-ms`
+- `chaintable table write task list`: List batch write tasks for a table. `--client-id` `--limit` `--since-ms` `--start` `--statuses` `--table-id`* `--until-ms`

@@ -20,8 +20,8 @@ and a change needs the user's role in the account that owns the resource.
 
 ## Spaces
 
-A space groups an account's tables, functions, notebooks, queries and dashboards; its id is the first part of every
-resource id (`token.token_transfer.eth`, `demo.usdc_amount`).
+A space groups an account's tables, collections, functions, notebooks, queries and dashboards; its id is the first part
+of every resource id (`token.token_transfer.eth`, `demo.usdc_amount`).
 
 - Visibility is `public` or `private`. Everything in a `public` space can be read by everyone, without login; a
   `private` space only by members of the account that owns it. Confirm with the user before putting anything
