@@ -32,7 +32,8 @@ of every resource id (`token.token_transfer.eth`, `demo.usdc_amount`).
 - New space: `chaintable space check-id --id <id>` (3–64 lowercase letters, digits and underscores, starting with a
   letter), then `chaintable space create --id <id>` in the selected account. Spaces can only be created as, and changed
   to, `public` for now. The id cannot change later. `space update` changes the description and `space delete --yes`
-  deletes the space; both need the space admin role. `space stats --id <space>` counts its resources.
+  deletes the space; both need the space admin role. `space stats --id <space>` counts its resources, including
+  `change_request` (the number of pending change requests).
 
 ## Usage and limits
 

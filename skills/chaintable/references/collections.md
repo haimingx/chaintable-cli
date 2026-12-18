@@ -17,9 +17,10 @@ A collection is an OpenSearch full-text search index belonging to a space, addre
 - Field types are inferred on the first write; `collection schema --id <id>` returns `{mapping}` (empty before the
   first document is written).
 - `collection preview --id <id>` returns up to 5 sample documents.
-- Documents are written and deleted from notebooks with `chaintable.opensearch.Collection`, and searched read-only from
-  notebooks or functions (`from chaintable.opensearch import C, Collection`). Functions running inside BlockX tasks
-  cannot access collections.
+- Documents are written and deleted from notebooks with `chaintable.opensearch.Collection` (each document needs an `id`,
+  is replaced in full on write, is capped at 16 KB as JSON, and becomes searchable after ~1s unless `wait=True`), and
+  searched read-only from notebooks or functions (`from chaintable.opensearch import C, Collection`, or `raw(body)` for
+  custom queries). Functions running inside BlockX tasks cannot access collections.
 
 ```sh
 chaintable collection list --space <space>
@@ -29,4 +30,5 @@ chaintable collection schema --id <space>.token_search
 chaintable collection delete --id <space>.token_search --yes
 ```
 
-Docs: https://docs.chaintable.com/guides/opensearch/create-and-manage.md, https://docs.chaintable.com/guides/opensearch/write-and-search.md
+Docs: https://docs.chaintable.com/guides/opensearch/create-and-manage.md, https://docs.chaintable.com/guides/opensearch/write-and-search.md,
+https://docs.chaintable.com/reference/sdk/chaintable-py.md

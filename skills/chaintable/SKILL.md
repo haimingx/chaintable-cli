@@ -1,6 +1,6 @@
 ---
 name: chaintable
-description: Query on-chain data and build, run and manage Chaintable resources with the chaintable CLI - run SQL queries, read and write tables, manage collections, build dashboards, run notebooks, functions and schedules, and call chain nodes. Use when the user asks about Chaintable, its tables, collections, queries, dashboards, notebooks, functions or schedules, or wants on-chain data that Chaintable provides.
+description: Query on-chain data and build, run and manage Chaintable resources with the chaintable CLI - run SQL queries, read and write tables, manage collections and change requests, build dashboards, run notebooks, functions and schedules, and call chain nodes. Use when the user asks about Chaintable, its tables, collections, change requests, queries, dashboards, notebooks, functions or schedules, or wants on-chain data that Chaintable provides.
 allowed-tools:
   - Bash(chaintable auth status *)
   - Bash(chaintable account list *)
@@ -11,6 +11,7 @@ allowed-tools:
   - Bash(chaintable rpc *)
   - Bash(chaintable query run *)
   - Bash(chaintable function run *)
+  - Bash(chaintable function debug *)
   - Bash(chaintable function invoke *)
   - Bash(chaintable space get *)
   - Bash(chaintable space list *)
@@ -64,13 +65,14 @@ allowed-tools:
   - Bash(chaintable dashboard list *)
   - Bash(chaintable function testcase get *)
   - Bash(chaintable function testcase list *)
+  - Bash(chaintable change-request list *)
+  - Bash(chaintable change-request get *)
 ---
 
 # Chaintable CLI
 
-`chaintable` calls the Chaintable API. Reads work without login on public data, schedules and notebook executions
-included; with the user's personal access token they also read the user's accounts' private data, and every command
-works. Calls are not billed but are rate limited.
+`chaintable` calls the Chaintable API. Reads work without login on public data (schedules and executions included);
+with a personal access token, private account data and all commands work. Calls are not billed but are rate limited.
 
 ## Setup
 
@@ -182,8 +184,7 @@ chaintable query run --code @query.sql --wait --limit 50
 
 ## Modules
 
-Before creating, running or reasoning about a module, print its reference with `chaintable skill print references/<file>`:
-what it is, its types and when to use each, its data model and rules, the commands and documentation links.
+Print a module's reference with `chaintable skill print references/<file>` before creating, running or reasoning about it.
 
 | Module | File | Key point |
 |---|---|---|
@@ -197,6 +198,7 @@ what it is, its types and when to use each, its data model and rules, the comman
 | Chain calls | `chain.md` | Chain name or id, optional block, hex wei |
 | Public datasets | `data.md` | Which maintained table answers what; prefer derived tables over raw `chain` ones |
 | Reference code | `examples.md` | Working pipelines, functions and dashboards to read before writing new ones |
+| Change requests | `change-requests.md` | Reviewable bundles of function, notebook, query or normal-table changes; `apply`/`discard` need `--yes` |
 
 Product documentation for agents: https://docs.chaintable.com/llms.txt (one Markdown page per topic).
 
@@ -210,7 +212,7 @@ Product documentation for agents: https://docs.chaintable.com/llms.txt (one Mark
 | 3 | Login required, or the token is revoked or expired | User creates a token and runs `chaintable auth login` |
 | 4 | No permission or wrong account | See `hint`; tell the user |
 | 5 | Not found | Check the id |
-| 6 | Conflict, for example still running | Wait or use the existing execution |
+| 6 | Conflict (duplicate, limit reached or stale state) | Read `message` and `hint`; do not retry unchanged |
 | 7 | Rate limited after retries | Retry later |
 | 8 | Network or server failure | Retry; in a sandbox, check network access |
 | 9 | `--wait` or `--follow` timed out | Continue with the hinted command |

@@ -24,10 +24,14 @@ use `table row query` instead.
 - `query run --code @query.sql --wait` runs SQL without saving anything; `query run --id <id> --wait` runs a saved
   query's own SQL, and `--id` with `--code` runs other SQL under it. Only a single read-only query (`SELECT`, `WITH`,
   `VALUES` or `TABLE`; no `WITH SESSION`) is accepted, and every table read must be in a space the caller can read
-  (exit 4 / `40640` otherwise). Each submits a job and prints the rows. Job status: `pending`, `running`, then
-  `succeeded`, `failed` or `canceled` (`canceling` in between).
+  (exit 4 / `40640` otherwise). Identical in-flight runs (`id`, `code` and `arguments`) are coalesced globally: if a
+  matching `pending` or `running` job already exists, `query run` returns its `job_id` directly instead of starting a
+  duplicate or failing with 409. Job status: `pending`, `running`, then `succeeded`, `failed` or `canceled` (`canceling`
+  in between).
 - At `--timeout` (exit 9) the job continues: `query job get --id <job-id>`, then `query result --id <query_result_id>`.
-  `query job latest --id <query-id> --code @query.sql` finds the newest job for that SQL; `query job cancel` stops one.
+  `query job latest --id <query-id> --code @query.sql` finds the newest job for that SQL; `query job cancel` stops one
+  (account jobs require membership in that account and read access to the query; free jobs require read access to the
+  query, so public spaces allow anonymous cancel and unreadable definitions fail with exit 4 / `40640`).
 - Parameters are declared on the query (`--parameters`, items `{"name","type"}` with a column type such as `INT`,
   `STRING`, `DATE` or `TIMESTAMP`), written in the SQL as `{{name}}` and given per run as
   `--arguments '[{"name":"day","value":"2026-09-01"}]'`. Values are inserted as text: quote strings in the SQL

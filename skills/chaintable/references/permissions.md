@@ -17,6 +17,7 @@ while writes still ask, and to keep the agent from reading the saved token, add 
       "Bash(chaintable rpc *)",
       "Bash(chaintable query run *)",
       "Bash(chaintable function run *)",
+      "Bash(chaintable function debug *)",
       "Bash(chaintable function invoke *)",
       "Bash(chaintable space get *)",
       "Bash(chaintable space list *)",
@@ -69,7 +70,9 @@ while writes still ask, and to keep the agent from reading the saved token, add 
       "Bash(chaintable dashboard get *)",
       "Bash(chaintable dashboard list *)",
       "Bash(chaintable function testcase get *)",
-      "Bash(chaintable function testcase list *)"
+      "Bash(chaintable function testcase list *)",
+      "Bash(chaintable change-request list *)",
+      "Bash(chaintable change-request get *)"
     ],
     "deny": [
       "Read(~/.config/chaintable/credentials.json)"

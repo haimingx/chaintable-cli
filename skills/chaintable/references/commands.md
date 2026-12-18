@@ -8,6 +8,15 @@ flags `query run --wait`, `notebook run --follow` and `table row export` are des
 
 - `chaintable chain list`: List supported chains
 
+## change-request
+
+- `chaintable change-request apply`: Approve and apply a pending change request. `--id`*
+- `chaintable change-request create`: Create a change request in a space. `--description` `--items`* `--space`* `--title`*
+- `chaintable change-request discard`: Discard a pending change request. `--id`*
+- `chaintable change-request get`: Get a change request and its items. `--id`*
+- `chaintable change-request list`: List change requests in a space. `--creator-id` `--keyword` `--limit` `--space`* `--start` `--status-group` (pending|closed)
+- `chaintable change-request update`: Update a pending change request's title or description. `--description` `--id`* `--title`
+
 ## collection
 
 - `chaintable collection create`: Create an OpenSearch collection. `--description` `--name`* `--space`*
@@ -30,6 +39,7 @@ flags `query run --wait`, `notebook run --follow` and `table row export` are des
 ## function
 
 - `chaintable function create`: Create a function. `--code` `--language`* (python|go|javascript|sql) `--name`* `--parameters` `--return-type` `--space`*
+- `chaintable function debug`: Debug inline Python function code without saving it. `--arguments` `--code`* `--func-name` `--parameters`
 - `chaintable function delete`: Delete a function. `--id`*
 - `chaintable function get`: Get a function. `--id`*
 - `chaintable function invoke`: Call a saved function and return its result. `--arguments`* `--id`*

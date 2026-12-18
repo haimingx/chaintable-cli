@@ -38,7 +38,8 @@ derive it from events or keep it in a `block_state` table.
   are roles of the main table, not suffixes. Read subtables; never write to them.
 - A `block_state` read at a block returns the latest version at or before it, so unchanged blocks are not stored.
 - Start height is the first block a block table covers; set it after `table init` and before the first write
-  (`table start-height editable`, then `table start-height update`). It cannot change once blocks are processed.
+  (`table start-height editable`, then `table start-height update`). `--start-height` must be `0` or `1000 * n + 1`
+  (for example `0`, `1`, `1001`, `2001`). It cannot change once blocks are processed.
 - Consensus height is the highest block processed continuously from the start height; a newer row does not mean
   every earlier block is complete. Compare tables only at a block all of them cover (`table stats block`).
 - Time tables round a time up to its bucket and return the value at or before it, without interpolation. Buckets
@@ -67,7 +68,9 @@ derive it from events or keep it in a `block_state` table.
   back before relying on it.
 
 Block and time tables are filled through the BlockDB SDK, usually by a notebook pipeline (see
-`references/notebooks.md`), because a write must keep latest, history and coverage consistent.
+`references/notebooks.md`), because a write must keep latest, history and coverage consistent. Inside notebooks and
+functions, `blockdb.list_chains(state='ready')` and `blockdb.get_chain(chain_id)` return supported chains and their
+foundational table ids (`block_tid`, `tx_tid`, `trace_tid`, `event_tid`).
 
 ## Creating a table
 

@@ -48,8 +48,11 @@ returned records to a target table, keeping its block coverage:
 - `sources`: source table ids, each with the function id, an argument template (`ROW` is the source record) and an
   optional filter. `target`: the table receiving the records. `requires`: tables the function reads, so blocks are
   computed only once their data is ready.
-- `backfill(start, end)` fills a block range, skipping blocks already covered; `update()` follows new blocks and
-  belongs in a perpetual schedule (`references/schedules.md`).
+- `backfill(start, end, mode=...)` fills a block range, skipping blocks already covered; for block targets, `mode`
+  accepts `'direct'` (default), `'if_changed'` (rewrites only mismatched bundles) or `'verify_only'` (compares without
+  writing and reports `is_matched` and `mismatched_ranges`; comparison requires `block_timestamp`). `update()` follows
+  new blocks and belongs in a perpetual schedule (`references/schedules.md`).
+- To call up to 10 saved functions in parallel from a notebook, use `blockx.function.call_many(calls, timeout=5, raise_on_error=True)`.
 - Returned records must match the target table's columns; `None` writes nothing for that input.
 
 Docs: https://docs.chaintable.com/guides/notebooks/how-it-works.md, https://docs.chaintable.com/guides/notebooks/manage-runs.md,
