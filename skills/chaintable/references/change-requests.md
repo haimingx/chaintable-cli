@@ -23,26 +23,26 @@ supported:
 | `function` | `{"code", "language", "return_type", "parameters"}` | Updates function code, language, return type and parameters |
 | `notebook` | `{"code", "language", "parameters"}` | Updates notebook code, language and parameters |
 | `query` | `{"code", "parameters"}` | Query language cannot be changed |
-| `table` | `{"primary_key": "id", "columns": [...], "rows": [{"key", "op", "values?"}]}` | Normal tables only; `op` is `upsert` (requires `values`) or `delete` (omit `values`) |
+| `table` | `{"rows": [{"id", "data"}]}` | Normal tables only; `before` and `after` share this shape (`data` object upserts columns; `data: null` deletes the row) |
 
 - Every `(content_type, content_id)` target in a change request must be unique.
-- For `table` items with `op: "upsert"`, `values` must include all non-primary-key columns (pass explicit `null` for
-  nullable columns to clear or leave them empty; omitting a non-PK column returns HTTP 400). If `values` includes `id`,
-  it must match `key`.
+- For `table` items, row `id` values must be unique within the item. Omitted columns are allowed, unknown columns are
+  ignored, and if `data` includes `id`, it must match the row `id`.
 
 ## Limits
 
-- At most 10 items per change request, and at most 50 rows per `table` item.
-- At most 64 KB per code item (`function`, `notebook`, `query`), and at most 256 KB for the entire create payload.
+- At most 10 items per change request, and at most 1000 rows per `table` item.
+- At most 64 KB per code item (`function`, `notebook`, `query`), and at most 4 MB for the entire create payload.
 - At most 100 `pending` change requests per space; exceeding the limit fails with exit 6 (code `41867`). Apply or
   discard existing pending change requests before creating a new one.
 
 ## Snapshots and conflicts
 
-- `change-request get` returns both `before` and `after` for every item.
+- `change-request get` returns each item with 6 core fields (`id`, `content_type`, `content_id`, `content_name`, `before`,
+  `after`); `content_name` is `string | null` (`null` if the target resource was deleted).
 - While `pending`, `before` is resolved from live state on each read so reviewers see current diffs.
 - On `apply` or `discard`, `before` is frozen as the snapshot captured when the change request closed.
-- Concurrent state changes, schema drift or deleting every target before `apply` fail with exit 6 (HTTP 409).
+- Concurrent state changes, schema drift or deleting any target before `apply` fail with exit 6 (HTTP 409) without writing.
 
 ## Commands
 

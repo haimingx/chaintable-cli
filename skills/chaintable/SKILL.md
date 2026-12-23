@@ -7,10 +7,10 @@ allowed-tools:
   - Bash(chaintable commands *)
   - Bash(chaintable schema *)
   - Bash(chaintable skill print *)
+  - Bash(chaintable version *)
   - Bash(chaintable chain list *)
   - Bash(chaintable rpc *)
   - Bash(chaintable query run *)
-  - Bash(chaintable function run *)
   - Bash(chaintable function debug *)
   - Bash(chaintable function invoke *)
   - Bash(chaintable space get *)
@@ -32,6 +32,7 @@ allowed-tools:
   - Bash(chaintable query get *)
   - Bash(chaintable query list *)
   - Bash(chaintable query job get *)
+  - Bash(chaintable query job latest *)
   - Bash(chaintable query result *)
   - Bash(chaintable notebook get *)
   - Bash(chaintable notebook list *)
@@ -44,6 +45,8 @@ allowed-tools:
   - Bash(chaintable schedule list *)
   - Bash(chaintable table templates *)
   - Bash(chaintable table id-types *)
+  - Bash(chaintable table columns validate *)
+  - Bash(chaintable table start-height editable *)
   - Bash(chaintable table stats block *)
   - Bash(chaintable table stats block-completeness *)
   - Bash(chaintable table stats daily *)
@@ -190,7 +193,7 @@ Print a module's reference with `chaintable skill print references/<file>` befor
 |---|---|---|
 | Tables | `tables.md` | Four types by question (`normal`, `block_event`, `block_state`, `time`); only `normal` takes row writes |
 | Collections | `collections.md` | OpenSearch full-text search indexes in a space; written from notebooks, searched from functions |
-| Functions | `functions.md` | One input per call, no state between calls; `function run` and `function invoke` take different argument shapes |
+| Functions | `functions.md` | One input per call, no state between calls; `function debug` and `function invoke` take different argument shapes |
 | Notebooks and pipelines | `notebooks.md` | Run with `--follow`; arguments are strings; progress lives in tables |
 | Queries, visualizations, dashboards | `analytics.md` | Results are snapshots of a lagging copy; rerun for new data |
 | Schedules | `schedules.md` | `crontab` (UTC) or `perpetual` (notebooks); agree on the frequency |

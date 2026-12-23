@@ -54,7 +54,13 @@ derive it from events or keep it in a `block_state` table.
 | Latest rows, or a simple filter | `chaintable table row query --table-id <id> --sql "SELECT * FROM <id> WHERE … ORDER BY block_height DESC LIMIT 100"` (only `SELECT *` with `WHERE`, `ORDER BY` and `LIMIT`), or `chaintable table row list --table-id <id> --order-by block_height --limit 50 --filter '[{"field":"token_id","op":"eq","value":"0x…"}]'` (`op`: `eq`, `neq`, `gt`, `lt`, `gte`, `lte`) |
 | Every row | `chaintable table row export <id> --out rows.ndjson` (10000 rows per page) |
 | Aggregation, joins, history | SQL (`query run --wait`) |
-| Writes | `chaintable table row create`, `table row update`, `table row delete`, on `normal` tables only; `create` on an existing `id` updates the fields given |
+| Writes | `chaintable table row create --table-id <id> --rows '[{"id":"row_1","name":"Alice"}]'`, `chaintable table row update --table-id <id> --rows '[{"id":"row_1","name":"Bob"}]'`, `chaintable table row delete --table-id <id> --ids '["row_1","row_2"]' --yes`, on `normal` tables only |
+
+- Row writes are batch operations on `normal` tables: 1–1000 rows per request, at most 4 MB per request, with unique
+  non-empty `id` values within the batch. `table row create` upserts (an existing `id` updates only the columns given);
+  `table row update` patches rows (omitted columns keep their value, explicit `null` clears a column); `table row delete`
+  takes string or integer `--ids` and requires `--yes`. Both `update` and `delete` fail the entire batch with HTTP 404
+  if any `id` does not exist.
 
 - Always sort when you want recent rows: without `ORDER BY` (or `--order-by`) rows come in primary key order, which on
   block tables starts at the first blocks.

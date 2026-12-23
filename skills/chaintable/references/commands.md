@@ -44,7 +44,6 @@ flags `query run --wait`, `notebook run --follow` and `table row export` are des
 - `chaintable function get`: Get a function. `--id`*
 - `chaintable function invoke`: Call a saved function and return its result. `--arguments`* `--id`*
 - `chaintable function list`: List functions. `--direction` `--keyword` `--limit` `--match-type` (name|code) `--order-by` (id|name|created_at|updated_at) `--space` `--start`
-- `chaintable function run`: Run function code without saving it. `--arguments` `--code`* `--func-name` `--language`* (python|go|javascript|sql) `--parameters`
 - `chaintable function testcase create`: Add a test case to a function. `--arguments` `--function-id`*
 - `chaintable function testcase delete`: Delete a function test case. `--id`*
 - `chaintable function testcase get`: Get a function test case. `--id`*
@@ -130,12 +129,12 @@ flags `query run --wait`, `notebook run --follow` and `table row export` are des
 - `chaintable table init`: Initialize a table's columns, indexes and view. `--columns` `--id`* `--indexes` `--view`
 - `chaintable table instance list`: List notebook executions that read or wrote a table. `--access`* (read|write) `--id`* `--limit`
 - `chaintable table list`: List tables. `--direction` `--keyword` `--limit` `--order-by` (id|name|created_at|updated_at) `--space` `--start` `--with-activity`
-- `chaintable table row create`: Insert a row into a normal table. `--data`* `--table-id`*
-- `chaintable table row delete`: Delete a row from a normal table. `--id`* `--table-id`*
+- `chaintable table row create`: Insert or upsert rows in a normal table. `--rows`* `--table-id`*
+- `chaintable table row delete`: Delete rows from a normal table. `--ids`* `--table-id`*
 - `chaintable table row get`: Read rows by primary key. `--pks`* `--table-id`*
 - `chaintable table row list`: Read a page of table rows. `--direction` `--filter` `--limit` `--order-by` `--start` `--table-id`*
 - `chaintable table row query`: Query one table with a restricted SELECT statement. `--sql`* `--table-id`*
-- `chaintable table row update`: Update a row in a normal table. `--data`* `--id`* `--table-id`*
+- `chaintable table row update`: Update rows in a normal table. `--rows`* `--table-id`*
 - `chaintable table search`: Search tables across spaces. `--keyword` `--limit` `--start`
 - `chaintable table start-height editable`: Check whether a block table's start height can be changed. `--id`*
 - `chaintable table start-height update`: Change the start height of a block table that has not started. `--id`* `--start-height`*
