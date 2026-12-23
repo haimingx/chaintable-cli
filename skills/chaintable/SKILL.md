@@ -98,6 +98,7 @@ Run the user's request directly; handle setup only when a command says so:
 - `chaintable auth status` checks the token and shows the selected account and the user's `accounts`.
 - A command or flag in this skill rejected as unknown (exit 2) means the CLI is older than the skill: ask the user to run
   `! chaintable update`. Do not guess other flags.
+- If stderr includes `{"update_available": …}`, finish the task and mention `! chaintable update` at the end; do not run it yourself.
 
 ## Rules
 
