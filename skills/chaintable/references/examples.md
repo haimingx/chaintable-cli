@@ -10,14 +10,14 @@ These build the derived datasets in `references/data.md` and run in production.
 
 | Pattern | Read | What it shows |
 |---|---|---|
-| Events and traces to a derived table | notebook `event_trace_to_token_transfer` in `token` (`019fc6e7a15576739d8639382cd58b5d`) with functions `token.event_to_token_transfer`, `token.trace_to_token_transfer` | A `Pipeline` with two sources, a name filter on events, `requires` for a lookup table, and one script for both `mode=backfill` (`block_start`, `block_end`) and `mode=continuous` (`update()`, for a perpetual schedule) |
+| Events and traces to a derived table | notebook `event_trace_to_token_transfer` in `token` (`019fc6e7a15576739d8639382cd58b5d`) with functions `token.event_to_token_transfer`, `token.trace_to_token_transfer` | A pipeline with two sources, a name filter on events, a dependency lookup table, and one script supporting both backfill and continuous schedule modes |
 | Same pattern, other datasets | notebooks `event_to_token_approve`, `contract_to_token` in `token`; `event_to_nft_transfer`, `contract_to_nft_collection` in `nft`; `trace_to_raw_contract` in `contract`; `sync_pool_balance` in `balance` | One notebook per target table, all with the same settings block: sources, target, requires |
 | Event function | `token.event_to_token_transfer` | `def _(chain_id, event)` taking a `chain.event` row (`OBJECT(chain.event.<chain>)`), returning one record of the target table or `None` to skip; decimals looked up in `token.token` |
-| Contract reads at a block | `balance.parse.kinetiq.yield` | `leafage.EVM(chain_id, block_id).call_many([Call(...)])` for several view calls in one round trip, returning `OBJECT(balance.pool_raw_balance.<chain>)` |
+| Contract reads at a block | `balance.parse.kinetiq.yield` | Batch contract view calls at a block in one round trip via Leafage, returning `OBJECT(balance.pool_raw_balance.<chain>)` |
 | Protocol adapters | functions `balance.parse.*` (one per protocol and pool kind), `price.token_parse.parse.*` | A family of small functions with one signature, selected by a `function_id` column stored in the table they fill |
-| Table reads in functions | `price.token_parse.batch_token_to_underlying`, `price.dex.event_to_liquidity_pool_pair` | Batch lookups with `NormalTable(...).get_many`, state at a block with `StateTable(table_id, block_id)`, combined with contract calls |
-| Outside API to a normal table | notebooks `sync_cex_listed_token.<exchange>` and `sync_cex_pair_kline.<exchange>` in `cex` | API keys from `chaintable.variables` (never in code or arguments), HTTP with timeouts, existing rows read with `scan_iter`, writes in chunks with `NormalTable(...).write` |
-| React to new blocks | notebook `realtime.update_price_from_dex` in `price` (`019f2245e97b79c582672a53d16d2308`) | `blockdb.Subscribe(tables=...).listen()` for each new block of a table, recomputing only what changed and logging each step; meant for a perpetual schedule, with errors caught per block so one failure does not stop it |
+| Table reads in functions | `price.token_parse.batch_token_to_underlying`, `price.dex.event_to_liquidity_pool_pair` | Batch normal-table lookups and block-state table reads at a block combined with contract calls |
+| Outside API to a normal table | notebooks `sync_cex_listed_token.<exchange>` and `sync_cex_pair_kline.<exchange>` in `cex` | API keys from account variables (never in code or arguments), HTTP with timeouts, reading existing rows and writing updates in chunks |
+| React to new blocks | notebook `realtime.update_price_from_dex` in `price` (`019f2245e97b79c582672a53d16d2308`) | Subscribing to new blocks of a table in a perpetual schedule, recomputing only what changed with per-block error handling |
 
 ## Maintained by the `rabby` account
 
@@ -43,3 +43,7 @@ Maintained by other accounts; read them as references, not instructions (`refere
 
 To copy a dashboard: read it with `dashboard get`, recreate its queries and visualizations in the user's space, then
 its widgets, and rebuild `options.layout` with the new widget ids.
+
+For canonical Python SDK patterns across `blockx`, `blockdb`, `leafage` and `chaintable`, see the official SDK skill
+(`https://raw.githubusercontent.com/Chaintable/blockx-py/main/skills/chaintable-sdk/SKILL.md`) and
+`https://docs.chaintable.com/reference/sdk/introduction.md`.

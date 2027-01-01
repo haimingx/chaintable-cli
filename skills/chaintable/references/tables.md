@@ -24,10 +24,11 @@ derive it from events or keep it in a `block_state` table.
 - Block tables add `block_height`, `block_id` and `block_timestamp`; time tables use `id`, `time_at` and `value`.
   `chaintable table templates --table-type <type>` shows the default columns and indexes; `table init` takes columns
   as `{name, type}` objects and the CLI assigns their ids.
-- Column types: `STRING` (up to 128 characters), `TEXT`, `HEXSTRING`, `ADDRESS`, `TOKENID`, `TXID`, `BLOCKID`,
-  `HASH` (32 hex characters, not a transaction hash), `CHAINID`, `INT` (signed 64-bit), `BLOCKHEIGHT`, `UINT256`
-  (exact), `FLOAT`, `BOOLEAN`, `TIMESTAMP`. `INT` and `UINT256` values are read back as decimal strings. Keep
-  addresses and hashes lowercase.
+- Column types: `STRING` (up to 128 characters), `TEXT` (up to 16,000 characters), `HEXSTRING`, `ADDRESS`, `TOKENID`,
+  `TXID`, `BLOCKID`, `HASH` (32 hex characters, not a transaction hash), `CHAINID`, `LOGO`, `INT` (signed 64-bit),
+  `BLOCKHEIGHT`, `UINT256` (exact), `FLOAT`, `BOOLEAN`, `DATE`, `TIMESTAMP`, `JSON`, `LIST(T)`, `DICT(K,V)`. In CLI
+  and HTTP API responses, `INT` and `UINT256` values are read back as decimal strings. Keep addresses and hashes
+  lowercase.
 - Index the columns you filter on. `table indexes update` replaces the user indexes: list every index to keep, the
   existing ones with their `id` from `table get`.
 
@@ -74,9 +75,10 @@ derive it from events or keep it in a `block_state` table.
   back before relying on it.
 
 Block and time tables are filled through the BlockDB SDK, usually by a notebook pipeline (see
-`references/notebooks.md`), because a write must keep latest, history and coverage consistent. Inside notebooks and
-functions, `blockdb.list_chains(state='ready')` and `blockdb.get_chain(chain_id)` return supported chains and their
-foundational table ids (`block_tid`, `tx_tid`, `trace_tid`, `event_tid`).
+`references/notebooks.md`), because a write must keep latest, history and coverage consistent. For Python SDK table
+and chain interfaces, see the official SDK skill
+(`https://raw.githubusercontent.com/Chaintable/blockx-py/main/skills/chaintable-sdk/SKILL.md`) and
+`https://docs.chaintable.com/reference/sdk/blockdb-py.md`.
 
 ## Creating a table
 

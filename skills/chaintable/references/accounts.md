@@ -37,11 +37,12 @@ of every resource id (`token.token_transfer.eth`, `demo.usdc_amount`).
 
 ## Usage and limits
 
-- Plans cover indexing (tables and notebooks), API calls and analytics. Community is free for individual,
-  non-commercial use; Business is for commercial use. Tiers set table storage and count, notebook CPU and memory, API
-  compute units and request rates.
-- CLI calls are not billed in compute units; they are rate limited per IP address, and SQL executions submitted
-  without an API key share a platform-wide concurrency limit. API keys, for services, are billed to their account.
+- Plans cover indexing (tables and notebooks), Open API calls and analytics. Community is free and open to everyone,
+  with three resource tiers (`Tier1`, `Tier2`, `Tier3`) setting table count and storage, notebook CPU and memory, Open
+  API compute units and request rates.
+- CLI calls are not billed in compute units; free per-minute rate limits are shared per user for PAT/session auth (or
+  per IP when anonymous, plus per-endpoint global caps for anonymous traffic), and SQL executions submitted without an
+  API key share a platform-wide concurrency limit. API keys, for services, are billed to their account.
 - Notebook runs use the account's CPU and memory quota.
 - Exit 4 with a quota message, or exit 7 when rate limited after the CLI's retries, are limits: report them to the
   user instead of retrying in a loop.

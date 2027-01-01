@@ -10,15 +10,11 @@ return value. Before writing one, read a similar working function in `references
 - One call handles one input. BlockX runs many calls in parallel and in no guaranteed order, may combine calls with
   identical code and arguments, and may retry failed ones. Compute only from the arguments: no module globals across
   calls, no dependence on the current time or call counts.
-- Each call has an execution budget; nested calls share the caller's. Long loops over history belong in a notebook
-  that submits many bounded calls, not in one function.
-- The runtime is a restricted Python: the standard library and the Chaintable SDKs (BlockDB for tables, Leafage for
-  chain state, BlockX to call other functions); no other packages, operating system or network access. Import inside
-  the function body.
-- Synchronous entry points (`function debug`, `function invoke`) reject writes. Return results; let a
-  pipeline's target table or the caller store them.
-- Return JSON values (numbers, strings, booleans, lists, objects, `None`); return large integers such as wei amounts as
-  strings. `print()` output is for debugging only.
+- Each call has an execution budget; nested calls share the caller's deadline. Long loops over history belong in a
+  notebook that submits many bounded calls, not in one function.
+- Functions run in a restricted Python runtime with no direct OS, file, thread or external network access, and cannot
+  write to BlockDB (return records for a pipeline or caller to store).
+- Return JSON-serializable values; `print()` output is for debugging only.
 
 ## Code, parameters and arguments
 
@@ -27,9 +23,10 @@ return value. Before writing one, read a similar working function in `references
   `javascript`, `sql`.
 - Argument shapes differ: `function debug` takes `{name, value}` objects matching `--parameters`;
   `function invoke` and `function testcase create` take the plain values in parameter order (`[]` when there are none).
-- Inside a function, read tables with the BlockDB SDK at the block being processed, chain state with Leafage, and
-  other functions with `blockx.function.call('space.name', *args)`. From a notebook, `blockx.function.call_many(calls)`
-  calls up to 10 saved functions in parallel (`call_many` is not available inside a function).
+- For writing Function Python code (SDK read/sub-call interfaces, allowed imports, return conventions and runtime
+  restrictions), read the official SDK skill
+  (`https://raw.githubusercontent.com/Chaintable/blockx-py/main/skills/chaintable-sdk/SKILL.md`) and
+  `https://docs.chaintable.com/reference/sdk/blockx-py.md` (or follow `Live calibration` in `SKILL.md`).
 
 ## Flow
 

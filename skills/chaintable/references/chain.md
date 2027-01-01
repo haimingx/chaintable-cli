@@ -24,6 +24,8 @@ chaintable rpc eth --method contractMultiCall --params '[[{"to": "0x…", "data"
 `result.results`: `code` 0 and the ABI-encoded `result`, or a non-zero `code` with `err`. `0x313ce567` is
 `decimals()`; decode the 32-byte words yourself.
 
-Inside functions and notebooks, the Leafage SDK offers the same reads, plus contract calls by method signature.
+Inside functions and notebooks, read chain state and contract calls through the Leafage Python SDK; see the official
+SDK skill (`https://raw.githubusercontent.com/Chaintable/blockx-py/main/skills/chaintable-sdk/SKILL.md`) and
+`https://docs.chaintable.com/reference/sdk/leafage-py.md`.
 
 Docs: https://docs.chaintable.com/guides/functions/data-access.md, https://docs.chaintable.com/reference/sdk/leafage-py.md
